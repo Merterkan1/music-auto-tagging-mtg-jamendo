@@ -1,0 +1,11 @@
+tag,ground_truth,Model B,Sequential,MultiTask (mood)
+energetic,,0.000,0.003,0.012
+dark,,0.000,0.002,0.030
+film,,0.000,0.006,0.099
+relaxing,✓,0.154,0.295,0.788
+love,,0.009,0.043,0.022
+emotional,,0.062,0.095,0.017
+sad,,0.779,0.241,0.052
+happy,,0.012,0.020,0.007
+epic,,0.000,0.000,0.076
+meditative,,0.000,0.009,0.022

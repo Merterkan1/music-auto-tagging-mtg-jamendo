@@ -1,0 +1,32 @@
+# Model checkpoints — too large for git, retrain via the notebooks
+*.pt
+*.pth
+*.ckpt
+checkpoints/
+
+# MTG-Jamendo audio + features (downloaded separately)
+data/raw/
+data/features/
+*.npy
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Notebook scratch
+.ipynb_checkpoints/
+
+# Logs
+runs/
+wandb/
+*.log
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/

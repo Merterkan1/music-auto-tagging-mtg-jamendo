@@ -1,0 +1,7 @@
+tag,ground_truth,Model A,MultiTask (inst)
+piano,✓,0.384,0.632
+synthesizer,,0.008,0.086
+guitar,,0.048,0.066
+bass,,0.007,0.018
+strings,,0.003,0.078
+drums,,0.010,0.023
