@@ -8,14 +8,27 @@ A four-model deep learning study on the **MTG-Jamendo** dataset, comparing stand
 
 ## Headline results
 
-| Model | Task | Test PR-AUC | Test ROC-AUC |
-| --- | --- | :---: | :---: |
-| Instrument CNN *(self-implemented)* | Instrument tagging (6 tags) | **0.334** | **0.815** |
-| Mood/Theme CRNN | Mood/theme tagging (10 tags) | **0.274** | **0.788** |
-| Sequential transfer (instrument → mood) | Mood/theme tagging | 0.274 | 0.776 |
-| Multi-task (shared encoder, two heads) | Both, 175-track overlap subset | val PR-AUC 0.524 | — |
+### Full test sets (standalone models)
 
-On the **175-track overlap subset** (tracks carrying both instrument and mood labels), instrument priors deliver **+5 PR-AUC points** over the CRNN baseline for tracks with distinctive instrumentation — see `notebooks/09_overlap_comparison.ipynb` and the bar chart below.
+| Model | Task | Test set size | PR-AUC | ROC-AUC |
+| --- | --- | :---: | :---: | :---: |
+| Instrument CNN *(self-implemented)* | Instrument (6 tags) | 181 tracks | **0.334** | **0.815** |
+| Mood/Theme CRNN | Mood/theme (10 tags) | 392 tracks | **0.274** | **0.788** |
+| Sequential transfer (instrument → mood) | Mood/theme | 392 tracks | 0.274 | 0.776 |
+
+The multi-task model can only be evaluated on tracks that carry **both** label types, so it isn't comparable to the standalone models on their full test sets. Head-to-head numbers on the same 18-track overlap test split are below.
+
+### Overlap subset — all four models head-to-head (18 test tracks)
+
+| Model | Head | PR-AUC | ROC-AUC |
+| --- | --- | :---: | :---: |
+| Instrument CNN | instrument | **0.709** | 0.782 |
+| Multi-task | instrument | 0.644 | **0.803** |
+| Mood/Theme CRNN | mood/theme | 0.440 | **0.738** |
+| Sequential transfer | mood/theme | **0.492** | 0.763 |
+| Multi-task | mood/theme | 0.476 | 0.726 |
+
+On the mood task, **sequential transfer beats the CRNN baseline by +5.2 PR-AUC points** (0.492 vs 0.440) — the headline finding of this study. The instrument-aware embedding helps mood classification on tracks where instrumentation is distinctive enough to carry signal across to the affective label space.
 
 | ![CNN training](results/instrument_cnn_curves.png) | ![CRNN training](results/mood_crnn_curves.png) |
 | :---: | :---: |
